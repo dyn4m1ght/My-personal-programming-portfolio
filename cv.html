@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Aada Hartonen</title>
+<style>
+:root {
+  --bg-start: #0b1220;
+  --bg-end: #1e3a8a;
+  --card: rgba(255,255,255,0.08);
+  --card-border: rgba(255,255,255,0.18);
+  --accent: #6c63ff;
+  --accent-2: #38bdf8;
+  --text: #e2e8f0;
+  --muted: rgba(226,232,240,0.75);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: var(--text);
+  line-height: 1.6;
+}
+.cv-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+.cv-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.cv-header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  color: var(--accent);
+}
+.cv-header p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+.cv-section {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.cv-section h2 {
+  margin-top: 0;
+  color: var(--accent-2);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 8px;
+}
+.cv-contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.cv-contact div {
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+}
+.cv-skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.cv-skills li {
+  padding: 8px 12px;
+  background: rgba(108, 99, 255, 0.2);
+  border-radius: 20px;
+  text-align: center;
+}
+.cv-projects .project {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.cv-projects .project:last-child {
+  border-bottom: none;
+}
+.cv-projects h3 {
+  margin: 0 0 8px 0;
+  color: var(--text);
+}
+.cv-projects p {
+  margin: 0;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .cv-container {
+    padding: 20px 10px;
+  }
+  .cv-header h1 {
+    font-size: 2rem;
+  }
+}
+.language-selector {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: #ffffff;
+  border: 2px solid var(--accent-2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+.language-selector select {
+  background: #ffffff;
+  color: #0b1220;
+  border: 2px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.language-selector select:hover {
+  background: #eef1ff;
+  border-color: var(--accent-2);
+}
+.language-selector select:focus {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+</style>
+<script>
+const translations = {
+  fi: {
+    "header.role": "Ohjelmistokehittäjä opiskelija",
+    "header.info": "16-vuotias | Lohja, Suomi",
+    "contact.title": "Yhteystiedot",
+    "contact.email": "Sähköposti:",
+    "contact.phone": "Puhelin:",
+    "contact.location": "Sijainti:",
+    "contact.github": "GitHub:",
+    "summary.title": "Yhteenveto",
+    "summary.text": "Olen 16-vuotias ohjelmistokehittäjä opiskelija Luksiassa. Opiskelen tällä hetkellä ja olen erityisen kiinnostunut web-kehityksestä sekä käyttäjäkokemuksesta. Tavoitteenani on valmistua ohjelmistokehittäjäksi ja työskennellä innovatiivisten projektien parissa.",
+    "education.title": "Koulutus",
+    "education.school": "Luksia, Ohjelmistokehitys",
+    "education.period": "2026- (jatkuu)",
+    "education.desc": "Opiskelen ohjelmistokehitystä ja keskityn erityisesti web-tekniikoihin sekä ohjelmointiin.",
+    "skills.title": "Taidot",
+    "skills.html": "HTML5 & CSS3",
+    "skills.js": "JavaScript",
+    "skills.react": "React (alkeet)",
+    "skills.git": "Git & GitHub",
+    "skills.sql": "SQL",
+    "skills.teamwork": "Tiimityöskentely",
+    "skills.fi": "Suomi (äidinkieli)",
+    "skills.en": "Englanti (B2)",
+    "skills.sv": "Ruotsi (B1)",
+    "projects.title": "Projektit",
+    "projects.p1.title": "Portfolio-sivusto",
+    "projects.p1.desc": "Täysin responsiivinen portfolio-sivusto HTML:llä, CSS:llä ja JavaScriptillä. Sisältää useita sivuja, interaktiivisia elementtejä sekä ammattimaisen ulkoasun.",
+    "projects.p2.title": "Todo App",
+    "projects.p2.desc": "Tehtävälista-sovellus, joka tallentaa tehtävät selaimen localStorageen. Käyttäjä voi lisätä, merkitä tehdyksi ja poistaa tehtäviä.",
+    "projects.p3.title": "CSS-animaatiot",
+    "projects.p3.desc": "Kokoelma erilaisia CSS-animaatioita ja siirtymiä, jotka parantavat verkkosivujen käyttäjäkokemusta.",
+    "projects.p4.title": "Space Defender -peli",
+    "projects.p4.desc": "Interaktiivinen 2D-peli, joka on kehitetty JavaScriptillä. Peli sisältää pelaajan ohjaamisen, vihollisten toiminnan ja pistejärjestelmän.",
+    "projects.p5.title": "Nettisivu poikaystävälle",
+    "projects.p5.desc": "Responsiivinen ja käyttäjäystävällinen nettisivu, joka on toteutettu HTML:llä, CSS:llä ja JavaScriptillä. Sivusto on personoitu hänen mieltymystensä mukaan.",
+    "work.title": "Työkokemus",
+    "hobbies.title": "Harrastukset",
+    "hobbies.text": "Ohjelmointi, lukeminen, pelaaminen, valokuvaus.",
+    "buttons.back": "Takaisin etusivulle",
+    "buttons.print": "Tulosta CV"
+  },
+  en: {
+    "header.role": "Software Development Student",
+    "header.info": "16 years old | Lohja, Finland",
+    "contact.title": "Contact Information",
+    "contact.email": "Email:",
+    "contact.phone": "Phone:",
+    "contact.location": "Location:",
+    "contact.github": "GitHub:",
+    "summary.title": "Summary",
+    "summary.text": "I'm a 16-year-old software development student at Luksia. I'm currently studying and particularly interested in web development and user experience. My goal is to graduate as a software developer and work on innovative projects.",
+    "education.title": "Education",
+    "education.school": "Luksia, Software Development",
+    "education.period": "2026 – present",
+    "education.desc": "I'm studying software development, focusing especially on web technologies and programming.",
+    "skills.title": "Skills",
+    "skills.html": "HTML5 & CSS3",
+    "skills.js": "JavaScript",
+    "skills.react": "React (basics)",
+    "skills.git": "Git & GitHub",
+    "skills.sql": "SQL",
+    "skills.teamwork": "Teamwork",
+    "skills.fi": "Finnish (native)",
+    "skills.en": "English (B2)",
+    "skills.sv": "Swedish (B1)",
+    "projects.title": "Projects",
+    "projects.p1.title": "Portfolio Website",
+    "projects.p1.desc": "A fully responsive portfolio website built with HTML, CSS, and JavaScript. Includes multiple pages, interactive elements, and a professional design.",
+    "projects.p2.title": "Todo App",
+    "projects.p2.desc": "A task list app that saves tasks in the browser's localStorage. Users can add, mark as done, and delete tasks.",
+    "projects.p3.title": "CSS Animations",
+    "projects.p3.desc": "A collection of CSS animations and transitions that improve website user experience.",
+    "projects.p4.title": "Space Defender Game",
+    "projects.p4.desc": "An interactive 2D game developed with JavaScript. The game features player control, enemy behavior, and a scoring system.",
+    "projects.p5.title": "Website for Boyfriend",
+    "projects.p5.desc": "A responsive and user-friendly website developed with HTML, CSS and JavaScript. The site is personalized according to his preferences.",
+    "work.title": "Work Experience",
+    "hobbies.title": "Hobbies",
+    "hobbies.text": "Programming, reading, gaming, photography.",
+    "buttons.back": "Back to Home",
+    "buttons.print": "Print CV"
+  },
+  sv: {
+    "header.role": "Studerande inom mjukvaruutveckling",
+    "header.info": "16 år | Lojo, Finland",
+    "contact.title": "Kontaktuppgifter",
+    "contact.email": "E-post:",
+    "contact.phone": "Telefon:",
+    "contact.location": "Plats:",
+    "contact.github": "GitHub:",
+    "summary.title": "Sammanfattning",
+    "summary.text": "Jag är en 16-årig studerande inom mjukvaruutveckling vid Luksia. Jag studerar för närvarande och är särskilt intresserad av webbutveckling och användarupplevelse. Mitt mål är att utexamineras som mjukvaruutvecklare och arbeta med innovativa projekt.",
+    "education.title": "Utbildning",
+    "education.school": "Luksia, Mjukvaruutveckling",
+    "education.period": "2026– (pågående)",
+    "education.desc": "Jag studerar mjukvaruutveckling med fokus på webbteknik och programmering.",
+    "skills.title": "Kompetenser",
+    "skills.html": "HTML5 & CSS3",
+    "skills.js": "JavaScript",
+    "skills.react": "React (grunder)",
+    "skills.git": "Git & GitHub",
+    "skills.sql": "SQL",
+    "skills.teamwork": "Teamarbete",
+    "skills.fi": "Finska (modersmål)",
+    "skills.en": "Engelska (B2)",
+    "skills.sv": "Svenska (B1)",
+    "projects.title": "Projekt",
+    "projects.p1.title": "Portfoliowebbplats",
+    "projects.p1.desc": "En helt responsiv portfoliowebbplats byggd med HTML, CSS och JavaScript. Innehåller flera sidor, interaktiva element och en professionell design.",
+    "projects.p2.title": "Att göra-app",
+    "projects.p2.desc": "En uppgiftslista-app som sparar uppgifter i webbläsarens localStorage. Användaren kan lägga till, markera som klar och ta bort uppgifter.",
+    "projects.p3.title": "CSS-animationer",
+    "projects.p3.desc": "En samling CSS-animationer och övergångar som förbättrar användarupplevelsen på webbplatser.",
+    "projects.p4.title": "Space Defender-spel",
+    "projects.p4.desc": "Ett interaktivt 2D-spel utvecklat med JavaScript. Spelet innehåller spelarkontroll, fiendeuppförande och ett poängsystem.",
+    "projects.p5.title": "Webbplats för pojkvän",
+    "projects.p5.desc": "En responsiv och användarvänlig webbplats utvecklad med HTML, CSS och JavaScript. Webbplatsen är personaliserad enligt hans preferenser.",
+    "work.title": "Arbetslivserfarenhet",
+    "hobbies.title": "Fritidsintressen",
+    "hobbies.text": "Programmering, läsning, spelande, fotografering.",
+    "buttons.back": "Tillbaka till startsidan",
+    "buttons.print": "Skriv ut CV"
+  },
+  ru: {
+    "header.role": "Студентка по разработке программного обеспечения",
+    "header.info": "16 лет | Лохья, Финляндия",
+    "contact.title": "Контактная информация",
+    "contact.email": "Эл. почта:",
+    "contact.phone": "Телефон:",
+    "contact.location": "Местоположение:",
+    "contact.github": "GitHub:",
+    "summary.title": "О себе",
+    "summary.text": "Мне 16 лет, я изучаю разработку программного обеспечения в Luksia. Сейчас я учусь и особенно интересуюсь веб-разработкой и пользовательским опытом. Моя цель — стать разработчиком программного обеспечения и работать над инновационными проектами.",
+    "education.title": "Образование",
+    "education.school": "Luksia, разработка программного обеспечения",
+    "education.period": "2026 — по настоящее время",
+    "education.desc": "Я изучаю разработку программного обеспечения, уделяя особое внимание веб-технологиям и программированию.",
+    "skills.title": "Навыки",
+    "skills.html": "HTML5 и CSS3",
+    "skills.js": "JavaScript",
+    "skills.react": "React (основы)",
+    "skills.git": "Git и GitHub",
+    "skills.sql": "SQL",
+    "skills.teamwork": "Работа в команде",
+    "skills.fi": "Финский (родной)",
+    "skills.en": "Английский (B2)",
+    "skills.sv": "Шведский (B1)",
+    "projects.title": "Проекты",
+    "projects.p1.title": "Сайт-портфолио",
+    "projects.p1.desc": "Полностью адаптивный сайт-портфолио на HTML, CSS и JavaScript. Включает несколько страниц, интерактивные элементы и профессиональный дизайн.",
+    "projects.p2.title": "Приложение для задач",
+    "projects.p2.desc": "Приложение-список задач, сохраняющее задачи в localStorage браузера. Можно добавлять, отмечать выполненными и удалять задачи.",
+    "projects.p3.title": "CSS-анимации",
+    "projects.p3.desc": "Набор CSS-анимаций и переходов, улучшающих пользовательский опыт на сайтах.",
+    "projects.p4.title": "Игра Space Defender",
+    "projects.p4.desc": "Интерактивная 2D-игра, разработанная на JavaScript. Игра включает управление игроком, поведение врагов и систему подсчета очков.",
+    "projects.p5.title": "Веб-сайт для парня",
+    "projects.p5.desc": "Адаптивный и удобный для пользователя веб-сайт, разработанный на HTML, CSS и JavaScript. Сайт персонализирован в соответствии с его предпочтениями.",
+    "work.title": "Опыт работы",
+    "hobbies.title": "Увлечения",
+    "hobbies.text": "Программирование, чтение, видеоигры, фотография.",
+    "buttons.back": "На главную",
+    "buttons.print": "Печать резюме"
+  },
+  es: {
+    "header.role": "Estudiante de desarrollo de software",
+    "header.info": "16 años | Lohja, Finlandia",
+    "contact.title": "Información de contacto",
+    "contact.email": "Correo electrónico:",
+    "contact.phone": "Teléfono:",
+    "contact.location": "Ubicación:",
+    "contact.github": "GitHub:",
+    "summary.title": "Resumen",
+    "summary.text": "Soy una estudiante de desarrollo de software de 16 años en Luksia. Actualmente estoy estudiando y me interesa especialmente el desarrollo web y la experiencia de usuario. Mi objetivo es graduarme como desarrolladora de software y trabajar en proyectos innovadores.",
+    "education.title": "Educación",
+    "education.school": "Luksia, Desarrollo de Software",
+    "education.period": "2026 – actualidad",
+    "education.desc": "Estoy estudiando desarrollo de software, centrándome especialmente en tecnologías web y programación.",
+    "skills.title": "Habilidades",
+    "skills.html": "HTML5 y CSS3",
+    "skills.js": "JavaScript",
+    "skills.react": "React (básico)",
+    "skills.git": "Git y GitHub",
+    "skills.sql": "SQL",
+    "skills.teamwork": "Trabajo en equipo",
+    "skills.fi": "Finés (nativo)",
+    "skills.en": "Inglés (B2)",
+    "skills.sv": "Sueco (B1)",
+    "projects.title": "Proyectos",
+    "projects.p1.title": "Sitio web de portafolio",
+    "projects.p1.desc": "Un sitio web de portafolio totalmente responsivo hecho con HTML, CSS y JavaScript. Incluye varias páginas, elementos interactivos y un diseño profesional.",
+    "projects.p2.title": "Aplicación de tareas",
+    "projects.p2.desc": "Una aplicación de lista de tareas que guarda las tareas en el localStorage del navegador. El usuario puede añadir, marcar como hechas y eliminar tareas.",
+    "projects.p3.title": "Animaciones CSS",
+    "projects.p3.desc": "Una colección de animaciones y transiciones CSS que mejoran la experiencia de usuario en sitios web.",
+    "projects.p4.title": "Juego Space Defender",
+    "projects.p4.desc": "Un juego 2D interactivo desarrollado con JavaScript. El juego incluye control del jugador, comportamiento de enemigos y un sistema de puntuación.",
+    "projects.p5.title": "Sitio web para novio",
+    "projects.p5.desc": "Un sitio web responsivo y fácil de usar desarrollado con HTML, CSS y JavaScript. El sitio está personalizado según sus preferencias.",
+    "work.title": "Experiencia laboral",
+    "hobbies.title": "Aficiones",
+    "hobbies.text": "Programación, lectura, videojuegos, fotografía.",
+    "buttons.back": "Volver al inicio",
+    "buttons.print": "Imprimir CV"
+  },
+  ja: {
+    "header.role": "ソフトウェア開発の学生",
+    "header.info": "16歳 | ロホヤ、フィンランド",
+    "contact.title": "連絡先",
+    "contact.email": "メール:",
+    "contact.phone": "電話番号:",
+    "contact.location": "所在地:",
+    "contact.github": "GitHub:",
+    "summary.title": "概要",
+    "summary.text": "私はLuksiaでソフトウェア開発を学ぶ16歳の学生です。現在勉強中で、特にウェブ開発とユーザー体験に興味があります。目標はソフトウェア開発者として卒業し、革新的なプロジェクトに携わることです。",
+    "education.title": "学歴",
+    "education.school": "Luksia、ソフトウェア開発",
+    "education.period": "2026年〜(在学中)",
+    "education.desc": "ソフトウェア開発を学んでおり、特にウェブ技術とプログラミングに力を入れています。",
+    "skills.title": "スキル",
+    "skills.html": "HTML5 と CSS3",
+    "skills.js": "JavaScript",
+    "skills.react": "React(基礎)",
+    "skills.git": "Git と GitHub",
+    "skills.sql": "SQL",
+    "skills.teamwork": "チームワーク",
+    "skills.fi": "フィンランド語(母語)",
+    "skills.en": "英語(B2)",
+    "skills.sv": "スウェーデン語(B1)",
+    "projects.title": "プロジェクト",
+    "projects.p1.title": "ポートフォリオサイト",
+    "projects.p1.desc": "HTML、CSS、JavaScriptで作られた完全レスポンシブなポートフォリオサイト。複数のページ、インタラクティブな要素、プロフェッショナルなデザインを含みます。",
+    "projects.p2.title": "Todoアプリ",
+    "projects.p2.desc": "ブラウザのlocalStorageにタスクを保存するタスク管理アプリ。タスクの追加、完了マーク、削除ができます。",
+    "projects.p3.title": "CSSアニメーション",
+    "projects.p3.desc": "ウェブサイトのユーザー体験を向上させるさまざまなCSSアニメーションとトランジションのコレクション。",
+    "projects.p4.title": "Space Defenderゲーム",
+    "projects.p4.desc": "JavaScriptで開発されたインタラクティブな2Dゲーム。ゲームはプレイヤーコントロール、敵の動作、スコアリングシステムを備えています。",
+    "projects.p5.title": "彼氏のためのウェブサイト",
+    "projects.p5.desc": "HTML、CSS、JavaScriptで開発されたレスポンシブでユーザーフレンドリーなウェブサイト。サイトは彼の好みに合わせてカスタマイズされています。",
+    "work.title": "職務経験",
+    "hobbies.title": "趣味",
+    "hobbies.text": "プログラミング、読書、ゲーム、写真撮影。",
+    "buttons.back": "ホームに戻る",
+    "buttons.print": "CVを印刷"
+  }
+};
+
+function getCurrentLanguage() {
+  return localStorage.getItem('language') || 'fi';
+}
+
+function applyLanguage(lang) {
+  const dict = translations[lang] || translations.fi;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+    }
+  });
+  document.documentElement.setAttribute('lang', lang);
+}
+
+function changeLanguage(lang) {
+  localStorage.setItem('language', lang);
+  applyLanguage(lang);
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  const lang = getCurrentLanguage();
+  const langSelect = document.getElementById('language-select');
+  if (langSelect) langSelect.value = lang;
+  applyLanguage(lang);
+});
+</script>
+</head>
+<body>
+<div class="language-selector">
+  <select id="language-select" onchange="changeLanguage(this.value)">
+    <option value="fi">🇫🇮 Suomi</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="sv">🇸🇪 Svenska</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="es">🇪🇸 Español</option>
+    <option value="ja">🇯🇵 日本語</option>
+  </select>
+</div>
+<div class="cv-container">
+  <header class="cv-header">
+    <h1>Aada Hartonen</h1>
+    <p data-i18n="header.role">Ohjelmistokehittäjä opiskelija</p>
+    <p data-i18n="header.info">16-vuotias | Lohja, Suomi</p>
+  </header>
+
+  <section class="cv-section cv-contact">
+    <h2 data-i18n="contact.title">Yhteystiedot</h2>
+    <div>
+      <strong data-i18n="contact.email">Sähköposti:</strong><br>
+      aada.hartonen@gmail.com
+    </div>
+    <div>
+      <strong data-i18n="contact.phone">Puhelin:</strong><br>
+      +358 449844989
+    </div>
+    <div>
+      <strong data-i18n="contact.location">Sijainti:</strong><br>
+      Lohja, Suomi
+    </div>
+    <div>
+      <strong data-i18n="contact.github">GitHub:</strong><br>
+      <a href="https://github.com/dyn4m1ght" target="_blank">github.com/dyn4m1ght</a>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2 data-i18n="summary.title">Yhteenveto</h2>
+    <p data-i18n="summary.text">Olen 16-vuotias ohjelmistokehittäjä opiskelija Luksiassa. Opiskelen tällä hetkellä ja olen erityisen kiinnostunut web-kehityksestä sekä käyttäjäkokemuksesta. Tavoitteenani on valmistua ohjelmistokehittäjäksi ja työskennellä innovatiivisten projektien parissa.</p>
+  </section>
+
+  <section class="cv-section">
+    <h2 data-i18n="education.title">Koulutus</h2>
+    <h3 data-i18n="education.school">Luksia, Ohjelmistokehitys</h3>
+    <p><em data-i18n="education.period">2026- (jatkuu)</em></p>
+    <p data-i18n="education.desc">Opiskelen ohjelmistokehitystä ja keskityn erityisesti web-tekniikoihin sekä ohjelmointiin.</p>
+  </section>
+
+  <section class="cv-section cv-skills">
+    <h2 data-i18n="skills.title">Taidot</h2>
+    <ul>
+      <li data-i18n="skills.html">HTML5 & CSS3</li>
+      <li data-i18n="skills.js">JavaScript</li>
+      <li data-i18n="skills.react">React (alkeet)</li>
+      <li data-i18n="skills.git">Git & GitHub</li>
+      <li data-i18n="skills.sql">SQL</li>
+      <li data-i18n="skills.teamwork">Tiimityöskentely</li>
+      <li data-i18n="skills.fi">Suomi (äidinkieli)</li>
+      <li data-i18n="skills.en">Englanti (B2)</li>
+      <li data-i18n="skills.sv">Ruotsi (B1)</li>
+    </ul>
+  </section>
+
+  <section class="cv-section cv-projects">
+    <h2 data-i18n="projects.title">Projektit</h2>
+    <div class="project">
+      <h3 data-i18n="projects.p1.title">Portfolio-sivusto</h3>
+      <p data-i18n="projects.p1.desc">Täysin responsiivinen portfolio-sivusto HTML:llä, CSS:llä ja JavaScriptillä. Sisältää useita sivuja, interaktiivisia elementtejä sekä ammattimaisen ulkoasun.</p>
+    </div>
+    <div class="project">
+      <h3 data-i18n="projects.p2.title">Todo App</h3>
+      <p data-i18n="projects.p2.desc">Tehtävälista-sovellus, joka tallentaa tehtävät selaimen localStorageen. Käyttäjä voi lisätä, merkitä tehdyksi ja poistaa tehtäviä.</p>
+    </div>
+    <div class="project">
+      <h3 data-i18n="projects.p3.title">CSS-animaatiot</h3>
+      <p data-i18n="projects.p3.desc">Kokoelma erilaisia CSS-animaatioita ja siirtymiä, jotka parantavat verkkosivujen käyttäjäkokemusta.</p>
+    </div>
+    <div class="project">
+      <h3 data-i18n="projects.p4.title">Space Defender -peli</h3>
+      <p data-i18n="projects.p4.desc">Interaktiivinen 2D-peli, joka on kehitetty JavaScriptillä. Peli sisältää pelaajan ohjaamisen, vihollisten toiminnan ja pistejärjestelmän.</p>
+    </div>
+    <div class="project">
+      <h3 data-i18n="projects.p5.title">Nettisivu poikaystävälle</h3>
+      <p data-i18n="projects.p5.desc">Responsiivinen ja käyttäjäystävällinen nettisivu, joka on toteutettu HTML:llä, CSS:llä ja JavaScriptillä. Sivusto on personoitu hänen mieltymystensä mukaan.</p>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2 data-i18n="work.title">Työkokemus</h2>
+    <h3>Asiakaspalvelija/Myyjä harjoittelija, Normal</h3>
+    <p><em>27.4.2026 – 29.5.2026</em></p>
+    <p>Toimin asiakaspalvelijana Normal myymälässä Lohjalla. Tehtäviini kuuluivat kuorman purkaminen, hyllyjen täyttäminen, asiakaspalvelu sekä kassatyö. Olin päivittäin asiakkaiden kanssa tekemisissä, autoin heitä tarpeen mukaan ja osallistuin myymälän jokapäiväisiin operaatioihin.</p>
+  </section>
+
+  <section class="cv-section">
+    <h2 data-i18n="hobbies.title">Harrastukset</h2>
+    <p data-i18n="hobbies.text">Ohjelmointi, lukeminen, pelaaminen, valokuvaus.</p>
+  </section>
+
+  <div style="text-align: center; margin-top: 40px;">
+    <button data-i18n="buttons.back" onclick="window.location.href='index.html'" style="margin: 0 10px; padding: 12px 24px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border: none; border-radius: 999px; cursor: pointer; font-weight: 600;">Takaisin etusivulle</button>
+    <button data-i18n="buttons.print" onclick="window.print()" style="margin: 0 10px; padding: 12px 24px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: white; border: none; border-radius: 999px; cursor: pointer; font-weight: 600;">Tulosta CV</button>
+  </div>
+</div>
+</body>
+</html>

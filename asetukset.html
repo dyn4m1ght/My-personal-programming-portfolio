@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asetukset – Aada Hartonen Portfolio</title>
+
+<style>
+:root {
+  --bg-start: #0b1220;
+  --bg-end: #1e3a8a;
+  --card: rgba(255,255,255,0.08);
+  --card-border: rgba(255,255,255,0.18);
+  --accent: #6c63ff;
+  --accent-2: #38bdf8;
+  --text: #e2e8f0;
+  --muted: rgba(226,232,240,0.75);
+  --font-scale: 1;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: var(--text);
+  font-size: calc(1rem * var(--font-scale));
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-2);
+}
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 250px;
+  padding: 30px 20px;
+  background: rgba(15, 23, 42, 0.9);
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar h1 {
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+}
+.sidebar nav a {
+  display: block;
+  padding: 10px 12px;
+  margin: 6px 0;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sidebar nav a:hover {
+  background: rgba(108, 99, 255, 0.2);
+  color: white;
+}
+.sidebar nav a.active {
+  background: rgba(108, 99, 255, 0.3);
+  color: white;
+}
+.sidebar .footer {
+  margin-top: 40px;
+  font-size: 0.85rem;
+  color: rgba(226,232,240,0.6);
+}
+.main {
+  flex: 1;
+  padding: 40px;
+}
+header {
+  margin-bottom: 30px;
+}
+header h2 {
+  margin-top: 0;
+  font-size: 2.2rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.card h3 {
+  margin-top: 0;
+}
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.reduce-motion button,
+.reduce-motion button:hover {
+  transition: none;
+  transform: none;
+}
+@media (max-width: 860px) {
+  .container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+}
+.language-selector {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: #0f172a;
+  border: 2px solid var(--accent-2);
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.language-selector select {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  min-width: 170px;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+}
+.language-selector select:hover {
+  filter: brightness(1.12);
+}
+.language-selector select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.5);
+}
+.language-selector select option {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+/* Settings-specific UI */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+}
+.setting-row:last-child {
+  border-bottom: none;
+}
+.setting-label {
+  font-weight: 600;
+}
+.setting-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+.swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+.swatch:hover {
+  transform: scale(1.1);
+}
+.swatch.selected {
+  border-color: #ffffff;
+}
+.swatch-violet { background: linear-gradient(135deg, #6c63ff, #38bdf8); }
+.swatch-emerald { background: linear-gradient(135deg, #10b981, #34d399); }
+.swatch-sunset { background: linear-gradient(135deg, #f97316, #f43f5e); }
+.swatch-rose { background: linear-gradient(135deg, #ec4899, #a855f7); }
+
+select.setting-select {
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toggle {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  display: inline-block;
+}
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 150ms ease;
+}
+.toggle input:checked + .toggle-slider {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+#save-confirm {
+  color: #34d399;
+  font-weight: 600;
+  margin-left: 12px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+#save-confirm.show {
+  opacity: 1;
+}
+</style>
+
+<script>
+const pageTranslations = {
+  fi: {
+    etusivu: "Etusivu", yhteys: "Yhteys", asetukset: "⚙️ Asetukset",
+    title: "Asetukset", intro: "Muokkaa sivuston kieltä, ulkoasua ja saavutettavuutta oman mieltymyksesi mukaan.",
+    langHeading: "Kieli", langDesc: "Valitse sivuston näyttökieli.",
+    themeHeading: "Väriteema", themeDesc: "Valitse korostusväri, jota sivusto käyttää painikkeissa ja linkeissä.",
+    fontHeading: "Fonttikoko", fontDesc: "Säädä tekstin kokoa paremman luettavuuden vuoksi.",
+    fontSmall: "Pieni", fontNormal: "Normaali", fontLarge: "Suuri",
+    motionHeading: "Vähennä liikettä", motionDesc: "Poistaa käyttöliittymän pehmeät siirtymät ja animaatiot.",
+    bgHeading: "Taustagrafiikka", bgDesc: "Vaihda etusivun taustan liukuväriä satunnaisesti.",
+    bgButton: "Vaihda taustaväri",
+    resetHeading: "Nollaa asetukset", resetDesc: "Palauttaa kaikki asetukset oletusarvoihin.",
+    resetButton: "Nollaa", saved: "Tallennettu!",
+    footerSchool: "Oppilaitos: Luksia", footerTech: "Verkko & UI | JavaScript | HTML/CSS"
+  },
+  en: {
+    etusivu: "Home", yhteys: "Contact", asetukset: "⚙️ Settings",
+    title: "Settings", intro: "Adjust the site's language, appearance and accessibility to your liking.",
+    langHeading: "Language", langDesc: "Choose the display language of the site.",
+    themeHeading: "Color theme", themeDesc: "Choose the accent color used for buttons and links.",
+    fontHeading: "Font size", fontDesc: "Adjust the text size for better readability.",
+    fontSmall: "Small", fontNormal: "Normal", fontLarge: "Large",
+    motionHeading: "Reduce motion", motionDesc: "Removes smooth transitions and animations from the interface.",
+    bgHeading: "Background graphics", bgDesc: "Randomly change the home page's background gradient.",
+    bgButton: "Change background",
+    resetHeading: "Reset settings", resetDesc: "Restores all settings to their defaults.",
+    resetButton: "Reset", saved: "Saved!",
+    footerSchool: "School: Luksia", footerTech: "Web & UI | JavaScript | HTML/CSS"
+  },
+  sv: {
+    etusivu: "Hem", yhteys: "Kontakt", asetukset: "⚙️ Inställningar",
+    title: "Inställningar", intro: "Anpassa webbplatsens språk, utseende och tillgänglighet efter dina önskemål.",
+    langHeading: "Språk", langDesc: "Välj webbplatsens visningsspråk.",
+    themeHeading: "Färgtema", themeDesc: "Välj accentfärgen som används i knappar och länkar.",
+    fontHeading: "Textstorlek", fontDesc: "Justera textstorleken för bättre läsbarhet.",
+    fontSmall: "Liten", fontNormal: "Normal", fontLarge: "Stor",
+    motionHeading: "Minska rörelse", motionDesc: "Tar bort mjuka övergångar och animationer i gränssnittet.",
+    bgHeading: "Bakgrundsgrafik", bgDesc: "Ändra startsidans bakgrundsfärg slumpmässigt.",
+    bgButton: "Ändra bakgrund",
+    resetHeading: "Återställ inställningar", resetDesc: "Återställer alla inställningar till standard.",
+    resetButton: "Återställ", saved: "Sparat!",
+    footerSchool: "Läroanstalt: Luksia", footerTech: "Webb & UI | JavaScript | HTML/CSS"
+  },
+  ru: {
+    etusivu: "Главная", yhteys: "Контакты", asetukset: "⚙️ Параметры",
+    title: "Настройки", intro: "Настройте язык, оформление и доступность сайта по своему вкусу.",
+    langHeading: "Язык", langDesc: "Выберите язык отображения сайта.",
+    themeHeading: "Цветовая тема", themeDesc: "Выберите акцентный цвет для кнопок и ссылок.",
+    fontHeading: "Размер шрифта", fontDesc: "Настройте размер текста для лучшей читаемости.",
+    fontSmall: "Маленький", fontNormal: "Обычный", fontLarge: "Крупный",
+    motionHeading: "Уменьшить анимацию", motionDesc: "Убирает плавные переходы и анимации интерфейса.",
+    bgHeading: "Фоновая графика", bgDesc: "Случайно изменить фоновый градиент главной страницы.",
+    bgButton: "Изменить фон",
+    resetHeading: "Сбросить настройки", resetDesc: "Восстанавливает все настройки по умолчанию.",
+    resetButton: "Сбросить", saved: "Сохранено!",
+    footerSchool: "Учебное заведение: Luksia", footerTech: "Веб и UI | JavaScript | HTML/CSS"
+  },
+  es: {
+    etusivu: "Inicio", yhteys: "Contacto", asetukset: "⚙️ Configuración",
+    title: "Configuración", intro: "Ajusta el idioma, la apariencia y la accesibilidad del sitio a tu gusto.",
+    langHeading: "Idioma", langDesc: "Elige el idioma de visualización del sitio.",
+    themeHeading: "Tema de color", themeDesc: "Elige el color de acento usado en botones y enlaces.",
+    fontHeading: "Tamaño de fuente", fontDesc: "Ajusta el tamaño del texto para mejor legibilidad.",
+    fontSmall: "Pequeño", fontNormal: "Normal", fontLarge: "Grande",
+    motionHeading: "Reducir movimiento", motionDesc: "Elimina las transiciones y animaciones suaves de la interfaz.",
+    bgHeading: "Gráfico de fondo", bgDesc: "Cambia aleatoriamente el degradado de fondo de la página de inicio.",
+    bgButton: "Cambiar fondo",
+    resetHeading: "Restablecer configuración", resetDesc: "Restaura todas las configuraciones a sus valores predeterminados.",
+    resetButton: "Restablecer", saved: "¡Guardado!",
+    footerSchool: "Institución: Luksia", footerTech: "Web y UI | JavaScript | HTML/CSS"
+  },
+  ja: {
+    etusivu: "ホーム", yhteys: "お問い合わせ", asetukset: "⚙️ 設定",
+    title: "設定", intro: "サイトの言語、外観、アクセシビリティをお好みに調整できます。",
+    langHeading: "言語", langDesc: "サイトの表示言語を選択します。",
+    themeHeading: "カラーテーマ", themeDesc: "ボタンやリンクに使用するアクセントカラーを選択します。",
+    fontHeading: "フォントサイズ", fontDesc: "読みやすさのためにテキストサイズを調整します。",
+    fontSmall: "小", fontNormal: "標準", fontLarge: "大",
+    motionHeading: "モーションを減らす", motionDesc: "インターフェースの滑らかな遷移とアニメーションを削除します。",
+    bgHeading: "背景グラフィック", bgDesc: "ホームページの背景グラデーションをランダムに変更します。",
+    bgButton: "背景を変更",
+    resetHeading: "設定をリセット", resetDesc: "すべての設定をデフォルトに戻します。",
+    resetButton: "リセット", saved: "保存しました！",
+    footerSchool: "学校：Luksia", footerTech: "Web＆UI | JavaScript | HTML/CSS"
+  }
+};
+
+const accentColors = {
+  violet: { accent: "#6c63ff", accent2: "#38bdf8" },
+  emerald: { accent: "#10b981", accent2: "#34d399" },
+  sunset: { accent: "#f97316", accent2: "#f43f5e" },
+  rose: { accent: "#ec4899", accent2: "#a855f7" }
+};
+
+function getCurrentLanguage() {
+  return localStorage.getItem('language') || 'fi';
+}
+
+function getSettings() {
+  return {
+    accent: localStorage.getItem('accentColor') || 'violet',
+    fontSize: localStorage.getItem('fontSize') || 'normal',
+    reduceMotion: localStorage.getItem('reduceMotion') === 'true'
+  };
+}
+
+function applySettings() {
+  const s = getSettings();
+  const colors = accentColors[s.accent] || accentColors.violet;
+  document.documentElement.style.setProperty('--accent', colors.accent);
+  document.documentElement.style.setProperty('--accent-2', colors.accent2);
+
+  const scale = s.fontSize === 'small' ? 0.9 : s.fontSize === 'large' ? 1.15 : 1;
+  document.documentElement.style.setProperty('--font-scale', scale);
+
+  document.body.classList.toggle('reduce-motion', s.reduceMotion);
+
+  document.querySelectorAll('.swatch').forEach(el => el.classList.remove('selected'));
+  const activeSwatch = document.getElementById('swatch-' + s.accent);
+  if (activeSwatch) activeSwatch.classList.add('selected');
+
+  const fontSelect = document.getElementById('font-size-select');
+  if (fontSelect) fontSelect.value = s.fontSize;
+
+  const motionToggle = document.getElementById('motion-toggle');
+  if (motionToggle) motionToggle.checked = s.reduceMotion;
+}
+
+function setAccentColor(color) {
+  localStorage.setItem('accentColor', color);
+  applySettings();
+  showSaved();
+}
+
+function setFontSize(size) {
+  localStorage.setItem('fontSize', size);
+  applySettings();
+  showSaved();
+}
+
+function toggleReduceMotion(checked) {
+  localStorage.setItem('reduceMotion', checked);
+  applySettings();
+  showSaved();
+}
+
+function resetSettings() {
+  localStorage.removeItem('accentColor');
+  localStorage.removeItem('fontSize');
+  localStorage.removeItem('reduceMotion');
+  applySettings();
+  showSaved();
+}
+
+function showSaved() {
+  const el = document.getElementById('save-confirm');
+  if (!el) return;
+  el.classList.add('show');
+  clearTimeout(window._saveTimeout);
+  window._saveTimeout = setTimeout(() => el.classList.remove('show'), 1500);
+}
+
+function vaihdaVari() {
+  const grad = [
+    "135deg, #0b1220 0%, #1e3a8a 100%",
+    "135deg, #081b3a 0%, #1f2937 100%",
+    "135deg, #011f3f 0%, #0b1c31 100%"
+  ];
+  document.body.style.background = "linear-gradient(" + grad[Math.floor(Math.random() * grad.length)] + ")";
+}
+
+function changeLanguage(lang) {
+  localStorage.setItem('language', lang);
+  updatePageLanguage();
+}
+
+function updatePageLanguage() {
+  const lang = getCurrentLanguage();
+  const t = pageTranslations[lang] || pageTranslations.fi;
+
+  document.querySelector('header h2').textContent = t.title;
+  document.querySelector('header p').textContent = t.intro;
+
+  document.getElementById('lang-heading').textContent = t.langHeading;
+  document.getElementById('lang-desc').textContent = t.langDesc;
+  document.getElementById('theme-heading').textContent = t.themeHeading;
+  document.getElementById('theme-desc').textContent = t.themeDesc;
+  document.getElementById('font-heading').textContent = t.fontHeading;
+  document.getElementById('font-desc').textContent = t.fontDesc;
+  document.getElementById('motion-heading').textContent = t.motionHeading;
+  document.getElementById('motion-desc').textContent = t.motionDesc;
+  document.getElementById('bg-heading').textContent = t.bgHeading;
+  document.getElementById('bg-desc').textContent = t.bgDesc;
+  document.getElementById('bg-button').textContent = t.bgButton;
+  document.getElementById('reset-heading').textContent = t.resetHeading;
+  document.getElementById('reset-desc').textContent = t.resetDesc;
+  document.getElementById('reset-button').textContent = t.resetButton;
+  document.getElementById('save-confirm').textContent = t.saved;
+
+  const fontSelect = document.getElementById('font-size-select');
+  if (fontSelect) {
+    fontSelect.options[0].textContent = t.fontSmall;
+    fontSelect.options[1].textContent = t.fontNormal;
+    fontSelect.options[2].textContent = t.fontLarge;
+  }
+
+  document.getElementById('footer-school').textContent = t.footerSchool;
+  document.getElementById('footer-tech').textContent = t.footerTech;
+
+  const navLinks = document.querySelectorAll('.sidebar nav a');
+  if (navLinks.length >= 2) {
+    navLinks[0].textContent = t.etusivu;
+    navLinks[1].textContent = t.asetukset;
+  }
+
+  const langSelect = document.getElementById('language-select');
+  if (langSelect) langSelect.value = lang;
+  const langSelectInline = document.getElementById('lang-select-inline');
+  if (langSelectInline) langSelectInline.value = lang;
+}
+
+window.addEventListener('load', () => {
+  applySettings();
+  updatePageLanguage();
+});
+</script>
+</head>
+
+<body>
+<div class="language-selector">
+  <select id="language-select" onchange="changeLanguage(this.value)">
+    <option value="fi">🇫🇮 Suomi</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="sv">🇸🇪 Svenska</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="es">🇪🇸 Español</option>
+    <option value="ja">🇯🇵 日本語</option>
+  </select>
+</div>
+<div class="container">
+  <aside class="sidebar">
+    <h1>Aada Hartonen</h1>
+    <nav>
+      <a href="index.html">Etusivu</a>
+      <a href="asetukset.html" class="active">⚙️ Asetukset</a>
+    </nav>
+    <div class="footer">
+      <p id="footer-school">Oppilaitos: Luksia</p>
+      <p id="footer-tech">Verkko & UI | JavaScript | HTML/CSS</p>
+    </div>
+  </aside>
+  <main class="main">
+    <header>
+      <h2>Asetukset</h2>
+      <p>Muokkaa sivuston kieltä, ulkoasua ja saavutettavuutta oman mieltymyksesi mukaan.</p>
+    </header>
+
+    <section class="card">
+      <h3 id="lang-heading">Kieli</h3>
+      <div class="setting-row">
+        <div>
+          <div id="lang-desc" class="setting-desc">Valitse sivuston näyttökieli.</div>
+        </div>
+        <select class="setting-select" onchange="changeLanguage(this.value)" id="lang-select-inline">
+          <option value="fi">🇫🇮 Suomi</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="sv">🇸🇪 Svenska</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 id="theme-heading">Väriteema</h3>
+      <div class="setting-row">
+        <div>
+          <div id="theme-desc" class="setting-desc">Valitse korostusväri, jota sivusto käyttää painikkeissa ja linkeissä.</div>
+        </div>
+        <div class="swatches">
+          <div class="swatch swatch-violet" id="swatch-violet" onclick="setAccentColor('violet')" title="Violetti"></div>
+          <div class="swatch swatch-emerald" id="swatch-emerald" onclick="setAccentColor('emerald')" title="Vihreä"></div>
+          <div class="swatch swatch-sunset" id="swatch-sunset" onclick="setAccentColor('sunset')" title="Auringonlasku"></div>
+          <div class="swatch swatch-rose" id="swatch-rose" onclick="setAccentColor('rose')" title="Ruusu"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 id="font-heading">Fonttikoko</h3>
+      <div class="setting-row">
+        <div>
+          <div id="font-desc" class="setting-desc">Säädä tekstin kokoa paremman luettavuuden vuoksi.</div>
+        </div>
+        <select class="setting-select" id="font-size-select" onchange="setFontSize(this.value)">
+          <option value="small">Pieni</option>
+          <option value="normal" selected>Normaali</option>
+          <option value="large">Suuri</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 id="motion-heading">Vähennä liikettä</h3>
+      <div class="setting-row">
+        <div>
+          <div id="motion-desc" class="setting-desc">Poistaa käyttöliittymän pehmeät siirtymät ja animaatiot.</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="motion-toggle" onchange="toggleReduceMotion(this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 id="bg-heading">Taustagrafiikka</h3>
+      <p id="bg-desc" style="color: var(--muted);">Vaihda etusivun taustan liukuväriä satunnaisesti.</p>
+      <button id="bg-button" onclick="vaihdaVari()">Vaihda taustaväri</button>
+    </section>
+
+    <section class="card">
+      <h3 id="reset-heading">Nollaa asetukset</h3>
+      <p id="reset-desc" style="color: var(--muted);">Palauttaa kaikki asetukset oletusarvoihin.</p>
+      <button id="reset-button" onclick="resetSettings()">Nollaa</button>
+      <span id="save-confirm">Tallennettu!</span>
+    </section>
+  </main>
+</div>
+</body>
+</html>
